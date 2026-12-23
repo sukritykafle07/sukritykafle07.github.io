@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit phone screens properly -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sukriti Kafle | Cloud • Cybersecurity • Data &amp; Machine Learning</title>
+  <meta name="description" content="Portfolio of Sukriti Kafle, Tauranga, New Zealand. Cloud, cybersecurity, IT support and data & machine learning.">
+
+  <!-- ============================================================
+       STYLES (the "look" of the page)
+       Tip: to change the main colour of the whole site, edit
+       --accent below. Everything else updates automatically.
+       ============================================================ -->
+  <style>
+    :root {
+      --accent: #2f6f73;        /* calm teal: buttons, links, headings */
+      --accent-dark: #22545a;   /* darker teal for hover */
+      --accent-soft: #e6f0ef;   /* very light teal for tags/badges */
+      --navy: #1f2d3d;          /* main text colour */
+      --muted: #5b6b7a;         /* lighter grey text */
+      --bg: #f7f9fa;            /* page background */
+      --card: #ffffff;          /* card background */
+      --border: #e1e7ec;        /* thin lines */
+      --radius: 12px;
+      --max: 1000px;            /* maximum content width */
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--navy);
+      background: var(--bg);
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--accent-dark); }
+
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+    /* ---------- Top navigation bar ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.95);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .container {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; height: 60px;
+    }
+    .nav .logo { font-weight: 700; color: var(--navy); text-decoration: none; white-space: nowrap; }
+    .nav ul {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; gap: 20px; overflow-x: auto;
+    }
+    .nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; white-space: nowrap; }
+    .nav ul a:hover { color: var(--accent); }
+
+    /* ---------- Hero (top banner) ---------- */
+    .hero { padding: 72px 0 64px; background: linear-gradient(180deg, #eef4f4 0%, var(--bg) 100%); }
+    .hero .container { display: flex; align-items: center; gap: 48px; }
+    .hero-text { flex: 1; }
+    .hero h1 { font-size: 46px; line-height: 1.15; margin: 0 0 10px; }
+    .headline { font-size: 20px; font-weight: 600; color: var(--accent); margin: 0 0 18px; }
+    .hero p.intro { color: var(--muted); max-width: 560px; margin: 0 0 8px; }
+    .location { color: var(--muted); font-size: 15px; margin: 0 0 26px; }
+
+    .photo {
+      width: 220px; height: 220px; flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 6px solid #fff;
+      box-shadow: 0 6px 24px rgba(31,45,61,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px; font-weight: 700; color: var(--accent);
+      overflow: hidden; position: relative;
+    }
+    /* The real photo sits on top of the "SK" initials. If photo.jpg is
+       missing, the photo is removed and the initials show instead. */
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---------- Buttons ---------- */
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 22px; border-radius: 8px;
+      font-weight: 600; font-size: 16px; text-decoration: none;
+      border: 2px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+    .btn-outline { background: transparent; color: var(--accent); }
+    .btn-outline:hover { background: var(--accent-soft); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 64px 0; }
+    section.alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    h2 { font-size: 30px; margin: 0 0 8px; }
+    .section-intro { color: var(--muted); margin: 0 0 32px; }
+    h3 { font-size: 20px; margin: 0 0 4px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    ul.ticks { padding-left: 20px; margin: 10px 0 0; }
+    ul.ticks li { margin-bottom: 6px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .tag {
+      background: var(--accent-soft); color: var(--accent-dark);
+      padding: 4px 12px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    }
+
+    /* ---------- Research ---------- */
+    .research-title { font-size: 24px; line-height: 1.35; margin: 0 0 10px; }
+    .meta { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+    .research-label {
+      display: inline-block; background: var(--accent); color: #fff;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .research h4 { font-size: 17px; margin: 24px 0 6px; color: var(--accent-dark); }
+
+    /* ---------- Experience timeline ---------- */
+    .job { border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; margin-bottom: 34px; }
+    .job:last-child { margin-bottom: 0; }
+    .job .where { color: var(--muted); font-size: 15px; margin: 0; }
+
+    .subhead { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 0 0 20px; }
+    .subhead.spaced { margin-top: 44px; }
+
+    /* ---------- Contact ---------- */
+    .contact-box { text-align: center; }
+    .contact-box .buttons { justify-content: center; margin-top: 20px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 14px; padding: 28px 0; }
+
+    /* ---------- Phones and small screens ---------- */
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      .nav .logo { display: none; }          /* hide name in bar to save space */
+      .nav .container { height: auto; padding-top: 10px; padding-bottom: 10px; }
+      .nav ul { gap: 6px 16px; width: 100%; flex-wrap: wrap; justify-content: center; }
+      .hero { padding: 40px 0 44px; }
+      .hero .container { flex-direction: column-reverse; text-align: center; gap: 24px; }
+      .hero h1 { font-size: 34px; }
+      .hero p.intro { margin-left: auto; margin-right: auto; }
+      .buttons { justify-content: center; }
+      .photo { width: 160px; height: 160px; font-size: 48px; }
+      section { padding: 48px 0; }
+      h2 { font-size: 26px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 20px; }
+      .research-title { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION BAR (links jump to sections further down)
+       ============================================================ -->
+  <nav class="nav">
+    <div class="container">
+      <a class="logo" href="#top">Sukriti Kafle</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education &amp; Certifications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO (the first thing visitors see)
+       ============================================================ -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-text">
+        <h1>Sukriti Kafle</h1>
+        <p class="headline">Cloud • Cybersecurity • Data &amp; Machine Learning</p>
+        <p class="intro">
+          Master of Applied Technologies graduate with hands-on AWS cloud experience and
+          research in cybersecurity and privacy-preserving machine learning. I enjoy solving
+          technical problems and helping people use technology well.
+        </p>
+        <p class="location">📍 Tauranga, New Zealand · Open to relocating anywhere in NZ · Available immediately</p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="#research">View Research</a>
+          <a class="btn btn-outline" href="#contact">Contact</a>
+          <!-- Put your CV file in the same folder as this page, named exactly CV_Sukriti_Kafle.pdf -->
+          <a class="btn btn-outline" href="CV_Sukriti_Kafle.pdf" download>Download CV</a>
+        </div>
+      </div>
+
+      <!-- PROFILE PHOTO: save your photo as images/photo.jpg and it will appear here.
+           Until then, your initials "SK" are shown. -->
+      <div class="photo">
+        SK
+        <img src="images/photo.jpg" alt="Photo of Sukriti Kafle" onerror="this.remove()">
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============================================================
+         ABOUT
+         ============================================================ -->
+    <section id="about">
+      <div class="container">
+        <h2>About me</h2>
+        <div class="grid-2">
+          <div>
+            <p>
+              I recently completed a Master of Applied Technologies at Unitec, where my research
+              focused on cybersecurity and privacy-preserving machine learning.
+            </p>
+            <p>
+              Before moving to New Zealand, I gained hands-on cloud experience in Nepal, setting up
+              servers, managing user access and security, and handling support tickets. I enjoy
+              solving technical problems and helping people use technology well.
+            </p>
+            <p>
+              I'm originally from Nepal and now live in Tauranga. I'm looking for roles in
+              IT support, cloud support, cybersecurity and data/ML.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Languages</h3>
+            <ul class="ticks">
+              <li><strong>English</strong>: professional</li>
+              <li><strong>Nepali</strong>: native</li>
+              <li><strong>Hindi</strong>: fluent</li>
+            </ul>
+            <h3 style="margin-top:18px;">Interested in</h3>
+            <div class="tags">
+              <span class="tag">IT Support</span>
+              <span class="tag">Cloud Support</span>
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Data &amp; ML</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         RESEARCH PROJECT
+         ============================================================ -->
+    <section id="research" class="alt research">
+      <div class="container">
+        <h2>Research project</h2>
+        <p class="section-intro">Master of Applied Technologies thesis, Unitec (submitted November 2026)</p>
+
+        <div class="card">
+          <span class="research-label">Master's research</span>
+          <h3 class="research-title">
+            Measuring the Cost of Privacy in Insider Threat Detection: Federated Learning,
+            Differential Privacy and the Insiders They Miss
+          </h3>
+          <p class="meta">Supervisors: Dr Mohsen Pashna and Mr Ali Keivanmarz</p>
+
+          <h4>The problem</h4>
+          <p>
+            Insider threats are people inside an organisation who misuse their access. Machine
+            learning can detect them from activity logs, but those logs are private.
+          </p>
+
+          <h4>What the research asked</h4>
+          <p>
+            How much detection is lost when privacy protections are added, and which kinds of
+            insiders do the private models miss?
+          </p>
+
+          <div class="grid-2">
+            <div>
+              <h4>Data and features</h4>
+              <ul class="ticks">
+                <li>Used the CERT r4.2 insider threat dataset (synthetic employee activity logs)</li>
+                <li>Engineered behavioural features from logins, devices, files, email and web activity</li>
+                <li>Added email text features using DistilBERT (NLP)</li>
+              </ul>
+
+              <h4>Models</h4>
+              <ul class="ticks">
+                <li>Built a centralised baseline model</li>
+                <li>Applied federated learning (FedAvg and FedProx)</li>
+                <li>Applied differential privacy (DP-SGD with Opacus) at different privacy levels</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Evaluation</h4>
+              <ul class="ticks">
+                <li>Used a time-based train/test split to reflect real-world use</li>
+                <li>Evaluated with AUPRC (suitable for rare events)</li>
+                <li>Tested significance with the Wilcoxon test and Holm correction</li>
+                <li>Analysed which insider scenarios were missed under privacy settings</li>
+              </ul>
+
+              <h4>Tools</h4>
+              <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">PyTorch</span>
+                <span class="tag">Opacus</span>
+                <span class="tag">scikit-learn</span>
+                <span class="tag">pandas</span>
+                <span class="tag">Hugging Face Transformers</span>
+                <span class="tag">Jupyter</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EXPERIENCE
+         To add a new job: copy one <div class="job"> ... </div> block
+         and paste it at the top, then change the text.
+         ============================================================ -->
+    <section id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <p class="section-intro">Hands-on cloud work in Nepal, and customer service in Nepal and New Zealand.</p>
+
+        <h3 class="subhead">IT &amp; cloud</h3>
+
+        <div class="job">
+          <h3>Cloud Apprentice</h3>
+          <p class="where">Adex International, Nepal · Feb 2025 – Apr 2025</p>
+          <ul class="ticks">
+            <li>Wrote Lambda functions and Bash/Python scripts to automate backups and routine tasks</li>
+            <li>Set up VPCs, subnets and load balancers, and deployed resources with CloudFormation</li>
+            <li>Set up Amazon RDS databases with automatic backups</li>
+            <li>Worked with developers to deploy and test applications on AWS and reviewed costs</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Cloud Engineer Intern</h3>
+          <p class="where">PD Technology, Nepal · Jan 2024 – Jun 2024</p>
+          <ul class="ticks">
+            <li>Launched and configured EC2 instances, connecting over SSH to install software and apply updates</li>
+            <li>Managed S3 buckets and bucket policies to control access to client data</li>
+            <li>Created IAM users, groups and roles with least-privilege access, enabled MFA and configured security groups</li>
+            <li>Monitored servers with CloudWatch alarms, responded to support tickets and fixed issues</li>
+            <li>Documented server setups and procedures for the team</li>
+          </ul>
+        </div>
+
+        <h3 class="subhead spaced">Customer service</h3>
+
+        <div class="job">
+          <h3>Front of House</h3>
+          <p class="where">Thai Thani Restaurant, Tauranga · Jan 2026 – Oct 2026</p>
+          <ul class="ticks">
+            <li>Looked after guests through busy, high-pressure services, resolving issues quickly so customers left happy and came back</li>
+            <li>Managed phone and walk-in bookings and processed POS and EFTPOS payments accurately every shift</li>
+            <li>Explained menu options and handled special requests and dietary needs clearly and patiently</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Hospitality &amp; Seasonal Roles</h3>
+          <p class="where">Bay of Plenty, New Zealand · 2025 – present</p>
+          <ul class="ticks">
+            <li>Kitchen Porter at Fantail &amp; Turtle and Orchard Worker (kiwifruit): fast-paced team work, following set processes under time pressure</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <h3>Customer Service Specialist</h3>
+          <p class="where">Kirana Ghar, Nepal · Jan 2022 – Feb 2024</p>
+          <ul class="ticks">
+            <li>Served customers daily for over two years, building a loyal repeat customer base through friendly, knowledgeable advice</li>
+            <li>Handled cash transactions, managed stock and kept records accurate</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SKILLS
+         ============================================================ -->
+    <section id="skills" class="alt">
+      <div class="container">
+        <h2>Skills</h2>
+        <p class="section-intro">Tools and areas I have worked with.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>☁️ Cloud</h3>
+            <div class="tags">
+              <span class="tag">AWS</span>
+              <span class="tag">EC2</span>
+              <span class="tag">S3</span>
+              <span class="tag">IAM</span>
+              <span class="tag">VPC</span>
+              <span class="tag">CloudWatch</span>
+              <span class="tag">Lambda</span>
+              <span class="tag">RDS</span>
+              <span class="tag">CloudFormation</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🔒 Security</h3>
+            <div class="tags">
+              <span class="tag">IAM and least privilege</span>
+              <span class="tag">MFA</span>
+              <span class="tag">Security groups</span>
+              <span class="tag">Insider threat detection</span>
+              <span class="tag">Privacy-preserving ML</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🛠️ IT Support</h3>
+            <div class="tags">
+              <span class="tag">Windows</span>
+              <span class="tag">Microsoft 365</span>
+              <span class="tag">Troubleshooting</span>
+              <span class="tag">Support tickets</span>
+              <span class="tag">Documentation</span>
+              <span class="tag">Networking fundamentals (TCP/IP, DNS, DHCP)</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>📊 Data &amp; ML</h3>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">scikit-learn</span>
+              <span class="tag">pandas</span>
+              <span class="tag">SQL &amp; databases</span>
+              <span class="tag">NLP (DistilBERT)</span>
+              <span class="tag">Federated learning</span>
+              <span class="tag">Differential privacy</span>
+              <span class="tag">Statistical testing</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>💻 Other</h3>
+            <div class="tags">
+              <span class="tag">Bash</span>
+              <span class="tag">Linux</span>
+              <span class="tag">SSH</span>
+              <span class="tag">Git</span>
+              <span class="tag">Jupyter</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🤝 Customer &amp; teamwork</h3>
+            <div class="tags">
+              <span class="tag">Customer success</span>
+              <span class="tag">Clear communication with non-technical people</span>
+              <span class="tag">Problem solving under pressure</span>
+              <span class="tag">Handling complaints</span>
+              <span class="tag">Bookings &amp; POS/EFTPOS systems</span>
+              <span class="tag">Data accuracy</span>
+              <span class="tag">Teamwork</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EDUCATION
+         ============================================================ -->
+    <section id="education">
+      <div class="container">
+        <h2 style="margin-bottom:28px;">Education &amp; certifications</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Master of Applied Technologies</h3>
+            <p class="where" style="color:var(--muted);margin:0;">Unitec, Auckland, New Zealand · 2025 – 2026</p>
+            <p style="margin:8px 0 0;">Thesis submitted November 2026</p>
+          </div>
+          <div class="card">
+            <h3>Bachelor of Computer Application (BCA)</h3>
+            <p class="where" style="color:var(--muted);margin:0;">Divya Gyan College (Tribhuvan University), Nepal · 2019 – 2024</p>
+          </div>
+        </div>
+
+        <h3 class="subhead spaced">AWS certifications</h3>
+        <div class="card">
+          <ul class="ticks" style="margin:0;">
+            <li>AWS re/Start Graduate</li>
+            <li>AWS Academy Graduate – Cloud Foundations</li>
+            <li>AWS Academy Graduate – Cloud Architecting</li>
+            <li>AWS Academy Graduate – Machine Learning Foundations</li>
+            <li>AWS Cloud Practitioner Essentials: Core Services</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTACT (no phone number or address, on purpose)
+         ============================================================ -->
+    <section id="contact" class="alt">
+      <div class="container contact-box">
+        <h2>Get in touch</h2>
+        <p class="section-intro" style="margin-bottom:0;">
+          I'm open to IT support, cloud support, cybersecurity and data/ML roles in New Zealand.
+          Available immediately and open to relocating anywhere in NZ.
+        </p>
+        <p style="margin:16px 0 0;">
+          <a href="mailto:sukritikafle12@gmail.com">sukritikafle12@gmail.com</a>
+        </p>
+        <div class="buttons">
+          <a class="btn btn-primary" href="mailto:sukritikafle12@gmail.com">Email me</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/sukritikafle-878b98216" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline" href="CV_Sukriti_Kafle.pdf" download>Download CV</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Sukriti Kafle · Tauranga, New Zealand
+  </footer>
+
+</body>
+</html>
